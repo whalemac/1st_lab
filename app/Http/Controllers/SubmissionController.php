@@ -25,14 +25,14 @@ class SubmissionController extends Controller
             'assignment_title' => 'required',
             'status' => 'required',
         ], [
-            'student_name.required' => 'student name is required',
-            'assignment_title.required' => 'assignment title is required',
-            'status.required' => 'status is required',
+            'student_name.required' => 'artist is required',
+            'assignment_title.required' => 'name is required',
+            'status.required' => 'genre is required',
         ]);
 
         Submission::create($request->all());
 
-        return redirect()->route('submissions.index');
+        return redirect()->route('submissions.index')->with('success', 'Music created successfully');
     }
 
     public function edit(Submission $submission)
@@ -47,20 +47,20 @@ class SubmissionController extends Controller
             'assignment_title' => 'required',
             'status' => 'required',
         ], [
-            'student_name.required' => 'student name is required',
-            'assignment_title.required' => 'assignment title is required',
-            'status.required' => 'status is required',
+            'student_name.required' => 'artist is required',
+            'assignment_title.required' => 'name is required',
+            'status.required' => 'genre is required',
         ]);
 
         $submission->update($request->all());
 
-        return redirect()->route('submissions.index');
+        return redirect()->route('submissions.index')->with('success', 'Music updated successfully');
     }
 
     public function destroy(Submission $submission)
     {
         $submission->delete();
 
-        return redirect()->route('submissions.index');
+        return redirect()->route('submissions.index')->with('success', 'Music deleted successfully');
     }
 }
